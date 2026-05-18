@@ -2,6 +2,22 @@ import { defineMiddleware } from "astro:middleware";
 
 export const onRequest = defineMiddleware(async (context, next) => {
 	const hostname = context.request.headers.get("host") || "";
+
+	// Permanent redirect: mygeekpc.com is consolidating into mygeekmac.com
+	// (business decision 2026-05-18). Every request on the PC hostname
+	// returns a 301 to the Mac homepage. Path is intentionally NOT preserved
+	// per business decision. This fires before any other work so we never
+	// render or query the database for redirected traffic.
+	if (hostname.toLowerCase().includes("mygeekpc")) {
+		return new Response(null, {
+			status: 301,
+			headers: {
+				Location: "https://mygeekmac.com/",
+				"Cache-Control": "public, max-age=3600",
+			},
+		});
+	}
+
 	const site = hostname.includes("mygeekpc") ? "geekpc" : "geekmac";
 	context.locals.site = site;
 	context.locals.ga4Id =
