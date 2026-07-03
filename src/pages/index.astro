@@ -8,7 +8,7 @@ const geekMacSchema = {
 	"@type": "LocalBusiness",
 	"name": "MyGeekMac",
 	"image": "https://mygeekmac.com/img/hero.jpg",
-	"description": "Patient, judgment-free tech support for seniors and small businesses. Mac & PC repair, AI consulting, and tech coaching in Idyllwild, CA.",
+	"description": "Patient, judgment-free tech support and AI workflow audits for seniors, households, and small businesses. Mac & PC repair, Claude and Codex coaching, and practical tech help in Idyllwild, CA.",
 	"@id": "https://mygeekmac.com",
 	"url": "https://mygeekmac.com",
 	"telephone": "+1-951-468-5674",
@@ -40,10 +40,10 @@ const geekPCSchema = {
 const schema = site === "geekpc" ? geekPCSchema : geekMacSchema;
 const title = site === "geekpc"
 	? "Senior Technology Advocate | Idyllwild & San Diego"
-	: "Computer Repair & Tech Support in Idyllwild, CA";
+	: "Computer Repair, Tech Support & AI Workflow Help in Idyllwild, CA";
 const desc = site === "geekpc"
 	? "Tech help that saves you money & keeps you safe. Patient, judgment-free senior tech support in Idyllwild, Pine Cove & San Diego."
-	: "Patient, judgment-free tech help for seniors and small businesses. Mac & PC repair, AI consulting, tech coaching. Serving Idyllwild, Hemet, San Diego & beyond.";
+	: "Patient tech support for real people, plus AI workflow audits for small businesses using Claude, Codex, and practical automation. Serving Idyllwild, Hemet, San Diego & beyond.";
 ---
 
 <Base title={title} description={desc} jsonLd={schema}>
@@ -55,13 +55,13 @@ const desc = site === "geekpc"
 					<img src="/img/hero.jpg" alt="Josh Pirtle" width="280" height="280" />
 				</div>
 				<p class="hero-photo__eyebrow">Tech Help Made Human</p>
-				<h1 class="hero-photo__title">Computer Repair & Tech Support in Idyllwild, CA</h1>
-				<p class="hero-photo__desc">I Make Technology Work for Normal People.</p>
+				<h1 class="hero-photo__title">Computer Repair, Tech Support & AI Workflow Help in Idyllwild, CA</h1>
+				<p class="hero-photo__desc">I make technology work for normal people and help local businesses use AI without the hype.</p>
 				<p class="hero-photo__location">Serving Idyllwild, Hemet, San Diego & surrounding areas</p>
 				<p class="hero-photo__legacy"><em>Formerly Turtle Computer Works</em> — Same trusted service since 2002</p>
 				<div class="mt-lg" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
 					<a href="tel:+19514685674" class="btn btn--primary btn--large">(951) 468-5674</a>
-					<a href="/contact" class="btn btn--secondary btn--large">Get Help</a>
+					<a href="/ai" class="btn btn--secondary btn--large">AI for Business</a>
 				</div>
 			</div>
 		</section>
@@ -77,8 +77,8 @@ const desc = site === "geekpc"
 					</div>
 					<div class="service-card">
 						<div class="service-card__icon">✨</div>
-						<h3 class="service-card__title">AI for Everyday Life</h3>
-						<p class="service-card__desc">Tools, organization, writing help, personal automations.</p>
+						<h3 class="service-card__title">AI Workflow Audits</h3>
+						<p class="service-card__desc">Claude, Codex, and practical AI workflows for small businesses.</p>
 					</div>
 					<div class="service-card">
 						<div class="service-card__icon">📚</div>
@@ -89,6 +89,23 @@ const desc = site === "geekpc"
 				<p class="text-center mt-lg">
 					<a href="/services" class="btn btn--primary">View All Services & Pricing</a>
 				</p>
+			</div>
+		</section>
+
+		<section>
+			<div class="container">
+				<div class="ai-callout">
+					<div class="ai-callout__media">
+						<img src="/img/ai-workflow-audit.jpg" alt="Laptop and tablets on a desk for AI workflow consulting" width="640" height="480" loading="lazy" />
+					</div>
+					<div class="ai-callout__content">
+						<p class="section__eyebrow">New for Small Businesses</p>
+						<h2 class="section__title">Find the AI workflows that are actually worth doing.</h2>
+						<p>In an AI Workflow Audit, we look at the repetitive computer work inside your business and identify 3-5 practical ways Claude, Anthropic tools, Codex, or AI assistants can save time.</p>
+						<p>No generic pitch. No public package price. Just a plain-English review and a short next-step plan.</p>
+						<a href="/ai" class="btn btn--primary">Request an AI Workflow Audit</a>
+					</div>
+				</div>
 			</div>
 		</section>
 
@@ -107,7 +124,7 @@ const desc = site === "geekpc"
 						<p>I translate tech into plain English and teach at the pace humans learn. No jargon, no judgment — just patient guidance that actually sticks.</p>
 						<div class="about-tags">
 							<span class="about-tag">💻 Mac & PC Expert</span>
-							<span class="about-tag">🤖 AI-Assisted Solutions</span>
+							<span class="about-tag">🤖 AI Workflow Audits</span>
 							<span class="about-tag">👤 Senior-Friendly</span>
 						</div>
 						<a href="/about" class="btn btn--ghost">Read My Full Story →</a>

@@ -3,14 +3,14 @@ import Base from "../layouts/Base.astro";
 const site = Astro.locals.site as "geekmac" | "geekpc";
 const title = site === "geekpc"
 	? "Services | Senior Tech Support in Idyllwild & San Diego"
-	: "Services & Pricing | Computer Repair & AI Help in Idyllwild, CA";
+	: "Services & Pricing | Computer Repair & AI Workflow Audits in Idyllwild, CA";
 ---
 
-<Base title={title} description={site === "geekpc" ? "Save money, stay safe, get unstuck. Senior-friendly tech support starting at $60/hr." : "Computer help, AI consulting, and tech coaching. Starting at $60/hr with senior discount. Idyllwild, Hemet, San Diego."}>
+<Base title={title} description={site === "geekpc" ? "Save money, stay safe, get unstuck. Senior-friendly tech support starting at $60/hr." : "Computer help, AI workflow audits, Claude and Codex coaching, and practical tech support in Idyllwild, Hemet, San Diego, and remote."}>
 	<section class="page-header">
 		<div class="container">
 			<p class="section__eyebrow">{site === "geekpc" ? "Senior Tech Support" : "Technology Services"}</p>
-			<h1 class="page-header__title">{site === "geekpc" ? "Tech Help That Saves You Money & Keeps You Safe" : "Computer Help, AI Consulting & Tech Coaching in Idyllwild"}</h1>
+			<h1 class="page-header__title">{site === "geekpc" ? "Tech Help That Saves You Money & Keeps You Safe" : "Computer Help, AI Workflow Audits & Tech Coaching in Idyllwild"}</h1>
 			<p class="page-header__desc">Plain English. No jargon. Honest pricing.</p>
 		</div>
 	</section>
@@ -76,13 +76,18 @@ const title = site === "geekpc"
 
 		<section id="ai-help" class="service-tier section--alt">
 			<div class="container">
-				<div class="tier-header"><span class="tier-icon">✨</span><div><h2 class="tier-title">AI for Everyday Life</h2><p class="tier-subtitle">Certified AI Generalist (AIG-17)</p></div></div>
-				<div class="tier-philosophy"><p>AI isn't just for big tech companies. I help normal people and small businesses use AI tools practically, safely, and effectively.</p></div>
-				<div class="service-grid">
-					<div class="service-block"><h3 class="service-block__title">AI Tools & Setup</h3><p style="color:var(--warm-gray)">ChatGPT, Claude, local AI models. I'll help you pick the right tools and learn to use them.</p></div>
-					<div class="service-block"><h3 class="service-block__title">Workflow Automation</h3><p style="color:var(--warm-gray)">Save hours every week. Automate repetitive tasks for your business or personal life.</p></div>
-					<div class="service-block"><h3 class="service-block__title">Privacy-First AI</h3><p style="color:var(--warm-gray)">Local AI that runs on your computer. Your data stays yours — never sent to the cloud.</p></div>
+				<div class="tier-header"><span class="tier-icon">✨</span><div><h2 class="tier-title">AI Workflow Audits for Small Businesses</h2><p class="tier-subtitle">Claude, Anthropic tools, Codex & practical automation</p></div></div>
+				<div class="tier-philosophy">
+					<p>AI is most useful when it is attached to real work. I help local business owners find practical ways to use Claude, Codex, and AI assistants to handle repetitive computer tasks while keeping humans in charge.</p>
+					<p>Audit pricing is handled after a fit call so the scope matches the business instead of a generic package.</p>
 				</div>
+				<div class="service-grid">
+					<div class="service-block"><h3 class="service-block__title">Workflow Audit</h3><p style="color:var(--warm-gray)">Review the email, document, customer follow-up, website, and admin work that slows your business down.</p></div>
+					<div class="service-block"><h3 class="service-block__title">3-5 Quick Wins</h3><p style="color:var(--warm-gray)">Leave with specific workflows, tool recommendations, and next steps you can act on immediately.</p></div>
+					<div class="service-block"><h3 class="service-block__title">Claude & Anthropic Coaching</h3><p style="color:var(--warm-gray)">Learn how to ask better questions, create reusable prompts, and keep sensitive business information safe.</p></div>
+					<div class="service-block"><h3 class="service-block__title">Codex-Style Computer Help</h3><p style="color:var(--warm-gray)">Use AI assistance for website updates, content drafts, light code tasks, and structured computer work.</p></div>
+				</div>
+				<p><a href="/ai" class="btn btn--primary">Learn About AI Workflow Audits</a></p>
 			</div>
 		</section>
 

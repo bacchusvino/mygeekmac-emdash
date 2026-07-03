@@ -13,6 +13,7 @@ const serviceOptions = site === "geekpc"
 	]
 	: [
 		{ value: "", label: "What brings you here?" },
+		{ value: "ai-workflow-audit", label: "AI Workflow Audit for my business" },
 		{ value: "computer-help", label: "Computer Help (Mac or PC)" },
 		{ value: "ai-help", label: "AI Consulting / Automation" },
 		{ value: "coaching", label: "Coaching & Classes" },
@@ -23,6 +24,8 @@ const serviceOptions = site === "geekpc"
 const locationOptions = site === "geekpc"
 	? ["Idyllwild", "Pine Cove", "San Diego", "Other SoCal", "Remote"]
 	: ["Idyllwild / Pine Cove", "Mountain Center / Anza", "Hemet / San Jacinto", "San Diego", "Remote (Nationwide)"];
+
+const selectedInterest = Astro.url.searchParams.get("interest") || "";
 ---
 
 <Base title={`Contact | ${site === "geekpc" ? "Senior Tech Support" : "Tech Help"} in Idyllwild, CA`} description="Call (951) 468-5674 or send a message. Reply within 2 hours. Free 15-minute discovery call.">
@@ -91,7 +94,7 @@ const locationOptions = site === "geekpc"
 						<div class="form-group">
 							<label for="interest" class="form-label">{site === "geekpc" ? "What do you need?" : "What brings you here?"}</label>
 							<select id="interest" name="interest" class="form-select">
-								{serviceOptions.map((opt) => <option value={opt.value}>{opt.label}</option>)}
+								{serviceOptions.map((opt) => <option value={opt.value} selected={opt.value === selectedInterest}>{opt.label}</option>)}
 							</select>
 						</div>
 

@@ -21,7 +21,9 @@
 	],
 	"vars": {
 		"SITE_URL_GEEKMAC": "https://mygeekmac.com",
-		"SITE_URL_GEEKPC": "https://mygeekpc.com"
+		"SITE_URL_GEEKPC": "https://mygeekpc.com",
+		"LEAD_FROM_EMAIL": "MyGeekMac Leads <onboarding@resend.dev>",
+		"LEAD_TO_EMAIL": "josh@mygeekmac.com"
 	},
 	"routes": [
 		{

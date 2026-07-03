@@ -28,6 +28,7 @@
 			"slug": "posts",
 			"label": "Blog Posts",
 			"labelSingular": "Post",
+			"urlPattern": "/blog/{slug}",
 			"supports": ["drafts", "revisions", "seo", "search"],
 			"fields": [
 				{ "slug": "title", "label": "Title", "type": "string", "required": true },

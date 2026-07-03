@@ -1,0 +1,105 @@
+---
+import Base from "../layouts/Base.astro";
+
+const imageUrl = "https://mygeekmac.com/img/ai-workflow-audit.jpg";
+
+const schema = {
+	"@context": "https://schema.org",
+	"@type": "Service",
+	"name": "AI Workflow Audit for Small Businesses",
+	"description": "Plain-English AI workflow audits for local small businesses using Claude, Anthropic tools, Codex, and practical computer-operating AI workflows.",
+	"areaServed": [
+		{ "@type": "City", "name": "Idyllwild" },
+		{ "@type": "City", "name": "Hemet" },
+		{ "@type": "City", "name": "San Jacinto" },
+		{ "@type": "City", "name": "San Diego" }
+	],
+	"provider": {
+		"@type": "LocalBusiness",
+		"name": "MyGeekMac",
+		"url": "https://mygeekmac.com",
+		"telephone": "+1-951-468-5674",
+		"founder": { "@type": "Person", "name": "Josh Pirtle" }
+	}
+};
+---
+
+<Base
+	title="AI Workflow Audits for Small Businesses"
+	description="Find practical ways Claude, Anthropic tools, Codex, and AI assistants can save time in your local business. Plain-English AI workflow audits from Josh Pirtle."
+	image={imageUrl}
+	jsonLd={schema}
+>
+	<section class="ai-hero">
+		<div class="container ai-hero__grid">
+			<div class="ai-hero__content">
+				<p class="section__eyebrow">AI for Local Business</p>
+				<h1 class="hero-photo__title">AI Workflow Audits for Small Businesses</h1>
+				<p class="hero-photo__desc">I help business owners find where Claude, Anthropic tools, Codex, and computer-operating AI can save real time without turning your work into a science project.</p>
+				<p class="ai-hero__note">You keep the judgment. AI handles more of the repetitive computer work.</p>
+				<div class="mt-lg" style="display:flex;gap:1rem;flex-wrap:wrap;">
+					<a href="/contact?interest=ai-workflow-audit" class="btn btn--primary btn--large">Request an AI Workflow Audit</a>
+					<a href="tel:+19514685674" class="btn btn--secondary btn--large">Call Josh</a>
+				</div>
+			</div>
+			<div class="ai-hero__media">
+				<img src="/img/ai-workflow-audit.jpg" alt="Workspace with laptop and tablets used for AI workflow consulting" width="900" height="675" />
+			</div>
+		</div>
+	</section>
+
+	<section class="section--alt">
+		<div class="container">
+			<h2 class="section__title section__title--centered">What You Get From the Audit</h2>
+			<div class="service-grid">
+				<div class="service-block"><h3 class="service-block__title">Workflow Review</h3><p style="color:var(--warm-gray)">We look at the repetitive computer work that eats your week: email, documents, customer follow-up, website updates, admin tasks, and staff questions.</p></div>
+				<div class="service-block"><h3 class="service-block__title">3-5 Practical Opportunities</h3><p style="color:var(--warm-gray)">You leave with a short list of AI workflows that fit your business, your comfort level, and the tools you already use.</p></div>
+				<div class="service-block"><h3 class="service-block__title">Tool Recommendations</h3><p style="color:var(--warm-gray)">Plain-English guidance on where Claude, Codex, ChatGPT, local AI, or no AI at all makes the most sense.</p></div>
+				<div class="service-block"><h3 class="service-block__title">Privacy & Safety Notes</h3><p style="color:var(--warm-gray)">We flag what should stay private, what can go into cloud tools, and where human approval still matters.</p></div>
+				<div class="service-block"><h3 class="service-block__title">Quick-Wins Report</h3><p style="color:var(--warm-gray)">You get a clear next-step plan you can act on yourself or use as the starting point for setup and training.</p></div>
+				<div class="service-block"><h3 class="service-block__title">No Hype Translation</h3><p style="color:var(--warm-gray)">I explain what the tools can actually do today, where they fail, and how to use them without confusing your staff or customers.</p></div>
+			</div>
+		</div>
+	</section>
+
+	<section>
+		<div class="container">
+			<div class="ai-split">
+				<div>
+					<p class="section__eyebrow">Good Fits</p>
+					<h2 class="section__title">The Best First AI Workflows Are Usually Boring</h2>
+					<p style="color:var(--warm-gray);margin-bottom:var(--space-md);">That is the point. The fastest savings usually come from tasks you already repeat every week.</p>
+				</div>
+				<div class="ai-list">
+					<p>Drafting customer replies, follow-ups, and announcements.</p>
+					<p>Summarizing long emails, PDFs, notes, or meeting transcripts.</p>
+					<p>Creating repeatable prompts for admin work and decision checklists.</p>
+					<p>Updating website copy, blog drafts, and simple code tasks with Codex-style assistance.</p>
+					<p>Teaching staff how to use AI without handing over judgment.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section--alt">
+		<div class="container">
+			<h2 class="section__title section__title--centered">How It Works</h2>
+			<div class="process-grid">
+				<div class="process-step"><span class="process-step__number">1</span><h3>Fit Call</h3><p>We talk for 15 minutes to see where AI might actually help.</p></div>
+				<div class="process-step"><span class="process-step__number">2</span><h3>Workflow Review</h3><p>We walk through your real computer tasks, not abstract AI demos.</p></div>
+				<div class="process-step"><span class="process-step__number">3</span><h3>Quick-Wins Report</h3><p>You get 3-5 practical workflows, tools, risks, and next steps.</p></div>
+				<div class="process-step"><span class="process-step__number">4</span><h3>Optional Setup</h3><p>If it makes sense, I can help configure prompts, tools, training, or automations.</p></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="cta-section">
+		<div class="container">
+			<div class="cta-content">
+				<h2 class="cta-title">Find the AI Work That Is Actually Worth Doing</h2>
+				<p class="cta-desc">Book a free 15-minute fit call. No public price, no pressure, and no generic AI pitch.</p>
+				<a href="/contact?interest=ai-workflow-audit" class="btn btn--primary btn--large">Request an AI Workflow Audit</a>
+			</div>
+		</div>
+	</section>
+</Base>
