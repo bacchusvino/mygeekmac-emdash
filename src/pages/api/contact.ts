@@ -52,8 +52,9 @@ export const POST: APIRoute = async ({ request }) => {
 		console.error("contact: D1 storage error:", e);
 	}
 
-	// 2) Send notification. Prefer Resend (RESEND_API_KEY); otherwise use a
-	//    Cloudflare Email Routing send binding (env.EMAIL) if configured.
+	// 2) Send notification. Prefer the Cloudflare Email Service binding
+	//    (env.EMAIL — same channel the email desk uses); Resend is the fallback.
+	//    Resend's sandbox sender silently failed to reach josh@ (leads 6 and 7).
 	const fromAddr = env.LEAD_FROM_EMAIL || `${brand} Leads <leads@mygeekmac.com>`;
 	const toAddr = env.LEAD_TO_EMAIL || "josh@mygeekmac.com";
 	const subject = `New ${brand} Lead: ${name}${interest ? ` — ${interest}` : ""}`;
@@ -63,9 +64,18 @@ export const POST: APIRoute = async ({ request }) => {
 		`Interest: ${interest || "(none)"}\n\nMessage:\n${message || "(none)"}\n\n` +
 		`Submitted: ${submittedAt}\nStored in DB: ${stored ? "yes" : "NO — check logs"}`;
 
+	// Parse "Name <addr>" into the shape env.EMAIL.send expects.
+	const fromMatch = fromAddr.match(/^(.*?)\s*<(.+)>$/);
+	const fromParts = fromMatch
+		? { name: fromMatch[1] || `${brand} Leads`, email: fromMatch[2] }
+		: { name: `${brand} Leads`, email: fromAddr };
+
 	let emailed = false;
 	try {
-		if (env.RESEND_API_KEY) {
+		if (env.EMAIL) {
+			await env.EMAIL.send({ to: toAddr, from: fromParts, subject, text: bodyText });
+			emailed = true;
+		} else if (env.RESEND_API_KEY) {
 			const res = await fetch("https://api.resend.com/emails", {
 				method: "POST",
 				headers: {
@@ -85,14 +95,38 @@ export const POST: APIRoute = async ({ request }) => {
 			} else {
 				console.error("contact: Resend failed", res.status, await res.text());
 			}
-		} else if (env.EMAIL) {
-			await env.EMAIL.send({ to: toAddr, from: fromAddr, subject, text: bodyText });
-			emailed = true;
 		} else {
-			console.error("contact: no email transport configured (set RESEND_API_KEY)");
+			console.error("contact: no email transport configured (EMAIL binding or RESEND_API_KEY)");
 		}
 	} catch (e) {
 		console.error("contact: email notification error:", e);
+	}
+
+	// 3) Hand the question to the AI email desk so the visitor gets a reply.
+	//    Email transport can't make this hop (Email Service rewrites the
+	//    envelope to bounces@cf-bounce.*, which the desk's own bounce filter
+	//    archives), so the form calls the desk's authenticated inject API.
+	//    The desk applies its normal filters, rate limits, and escalation.
+	if (env.DESK_URL && env.DESK_TOKEN && email && message) {
+		try {
+			const res = await fetch(`${env.DESK_URL}/api/inject`, {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+					Authorization: `Bearer ${env.DESK_TOKEN}`,
+				},
+				body: JSON.stringify({
+					from: email,
+					subject: `Website question from ${name}`,
+					text: message,
+				}),
+			});
+			if (!res.ok) {
+				console.error("contact: desk handoff failed", res.status, await res.text());
+			}
+		} catch (e) {
+			console.error("contact: desk handoff failed:", e);
+		}
 	}
 
 	// Mark the lead as emailed for later reconciliation.

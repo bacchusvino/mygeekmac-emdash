@@ -22,9 +22,12 @@
 	"vars": {
 		"SITE_URL_GEEKMAC": "https://mygeekmac.com",
 		"SITE_URL_GEEKPC": "https://mygeekpc.com",
-		"LEAD_FROM_EMAIL": "MyGeekMac Leads <onboarding@resend.dev>",
-		"LEAD_TO_EMAIL": "josh@mygeekmac.com"
+		"LEAD_FROM_EMAIL": "MyGeekMac Leads <leads@mygeekmac.com>",
+		"LEAD_TO_EMAIL": "josh@mygeekmac.com",
+		"DESK_URL": "https://email-desk.josh-938.workers.dev"
 	},
+	// Outbound lead notifications + desk handoff (Cloudflare Email Service, same as email-desk)
+	"send_email": [{ "name": "EMAIL" }],
 	"routes": [
 		{
 			"pattern": "mygeekmac.com/*",
