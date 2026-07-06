@@ -48,100 +48,147 @@ const desc = site === "geekpc"
 
 <Base title={title} description={desc} jsonLd={schema}>
 	{site === "geekmac" ? (
-		<!-- MyGeekMac Homepage -->
-		<section class="hero-photo">
-			<div class="container">
-				<div class="hero-photo__image">
-					<img src="/img/hero.jpg" alt="Josh Pirtle" width="280" height="280" />
-				</div>
-				<p class="hero-photo__eyebrow">Tech Help Made Human</p>
-				<h1 class="hero-photo__title">Computer Repair, Tech Support & AI Workflow Help in Idyllwild, CA</h1>
-				<p class="hero-photo__desc">I make technology work for normal people and help local businesses use AI without the hype.</p>
-				<p class="hero-photo__location">Serving Idyllwild, Hemet, San Diego & surrounding areas</p>
-				<p class="hero-photo__legacy"><em>Formerly Turtle Computer Works</em> — Same trusted service since 2002</p>
-				<div class="mt-lg" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
-					<a href="tel:+19514685674" class="btn btn--primary btn--large">(951) 468-5674</a>
-					<a href="/ai" class="btn btn--secondary btn--large">AI for Business</a>
-				</div>
+		<!-- MyGeekMac Homepage — "Mountain Dawn" redesign -->
+		<script is:inline>
+			(function () {
+				try {
+					var seen = sessionStorage.getItem('mgmDawn');
+					var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+					if (seen || reduce) return;
+					document.documentElement.classList.add('intro-play');
+					sessionStorage.setItem('mgmDawn', '1');
+					window.addEventListener('DOMContentLoaded', function () {
+						var o = document.getElementById('introReveal');
+						if (!o) { document.documentElement.classList.remove('intro-play'); return; }
+						for (var i = 0; i < 48; i++) {
+							var s = document.createElement('span');
+							s.className = 'intro-reveal__star';
+							s.style.left = (Math.random() * 100) + '%';
+							s.style.top = (Math.random() * 65) + '%';
+							var sz = (Math.random() * 1.6 + 1).toFixed(1);
+							s.style.width = sz + 'px';
+							s.style.height = sz + 'px';
+							s.style.setProperty('--tw', (Math.random() * 4 + 2).toFixed(1) + 's');
+							s.style.setProperty('--td', (Math.random() * 5).toFixed(1) + 's');
+							s.style.setProperty('--o1', (Math.random() * 0.3 + 0.2).toFixed(2));
+							s.style.setProperty('--o2', (Math.random() * 0.3 + 0.6).toFixed(2));
+							s.style.setProperty('--dx', (Math.random() * 8 - 4).toFixed(1) + 'px');
+							s.style.setProperty('--dy', (Math.random() * 6 - 3).toFixed(1) + 'px');
+							o.appendChild(s);
+						}
+						setTimeout(function () { o.classList.add('is-leaving'); }, 2200);
+						setTimeout(function () {
+							o.remove();
+							document.documentElement.classList.remove('intro-play');
+							document.documentElement.classList.add('intro-done');
+						}, 3100);
+					});
+				} catch (e) { /* never block the page over an animation */ }
+			})();
+		</script>
+		<div class="intro-reveal" id="introReveal" aria-hidden="true">
+			<div class="intro-reveal__dawn"></div>
+			<div class="intro-reveal__ridge">
+				<svg viewBox="0 0 1200 320" preserveAspectRatio="none" role="presentation">
+					<path d="M0 320 L0 220 L90 180 L170 230 L260 140 L340 200 L430 120 L520 190 L610 90 L700 170 L790 130 L880 210 L960 160 L1050 220 L1130 190 L1200 240 L1200 320 Z" fill="#1a2d44" />
+				</svg>
 			</div>
-		</section>
+		</div>
 
-		<section class="section--alt">
+		<section class="dawn-hero">
 			<div class="container">
-				<h2 class="section__title section__title--centered">Simple, human-first technology support</h2>
-				<div class="service-cards">
-					<div class="service-card">
-						<div class="service-card__icon">🖥️</div>
-						<h3 class="service-card__title">Computer Help for Real People</h3>
-						<p class="service-card__desc">Email, devices, hacked accounts, backups, printers, networking.</p>
-					</div>
-					<div class="service-card">
-						<div class="service-card__icon">✨</div>
-						<h3 class="service-card__title">AI Workflow Audits</h3>
-						<p class="service-card__desc">Claude, Codex, and practical AI workflows for small businesses.</p>
-					</div>
-					<div class="service-card">
-						<div class="service-card__icon">📚</div>
-						<h3 class="service-card__title">Coaching & Classes</h3>
-						<p class="service-card__desc">Patient, step-by-step tech teaching.</p>
-					</div>
+				<p class="dawn-hero__eyebrow">Idyllwild &middot; Hemet &middot; San Diego</p>
+				<h1 class="dawn-hero__title">Tech help that actually helps, <span class="highlight">since 2002</span>.</h1>
+				<p class="dawn-hero__lede">I'm Josh Pirtle. Computer repair, tech support, and now AI help for the mountain and the valley — the iPhone that won't connect, the Wi-Fi that drops, the password mess, the hacked account. I drive to your house and fix it, in plain English. And starting this year, I'm teaching small businesses how to put AI to work on their busywork, the same patient way I've taught everything else for 23 years.</p>
+				<div class="dawn-hero__ctas">
+					<a href="tel:+19514685674" class="btn btn--primary btn--large">Call or text: (951) 468-5674</a>
+					<a href="/contact" class="btn btn--secondary btn--large">Book a time</a>
 				</div>
-				<p class="text-center mt-lg">
-					<a href="/services" class="btn btn--primary">View All Services & Pricing</a>
-				</p>
 			</div>
 		</section>
 
 		<section>
 			<div class="container">
-				<div class="ai-callout">
-					<div class="ai-callout__media">
-						<img src="/img/ai-workflow-audit.jpg" alt="Laptop and tablets on a desk for AI workflow consulting" width="640" height="480" loading="lazy" />
+				<p class="section__eyebrow">What I Do</p>
+				<h2 class="section__title">Three kinds of work. One person doing all of it.</h2>
+				<div class="arms">
+					<div class="arm">
+						<h3 class="arm__title">Home tech help</h3>
+						<p>What I've done since 2002. iPhones, Wi-Fi, smart cameras, printers, email, the cloud, the kid's laptop, the new computer that needs setting up. I come to your house in Idyllwild and Hemet, and I don't leave until it works.</p>
+						<a href="/services" class="arm__more">&rarr; More about home tech help</a>
 					</div>
-					<div class="ai-callout__content">
-						<p class="section__eyebrow">New for Small Businesses</p>
-						<h2 class="section__title">Find the AI workflows that are actually worth doing.</h2>
-						<p>In an AI Workflow Audit, we look at the repetitive computer work inside your business and identify 3-5 practical ways Claude, Anthropic tools, Codex, or AI assistants can save time.</p>
-						<p>No generic pitch. No public package price. Just a plain-English review and a short next-step plan.</p>
-						<a href="/ai" class="btn btn--primary">Request an AI Workflow Audit</a>
+					<div class="arm">
+						<h3 class="arm__title">Small business tech</h3>
+						<p>Networks, backups, and hardware for the shops and offices on the hill and in the valley. Plus the unglamorous human work, like writing the letter to the credit card company after a customer gets hacked. I've done that more times than I'd like.</p>
+						<a href="/services" class="arm__more">&rarr; More about small business tech</a>
 					</div>
-				</div>
-			</div>
-		</section>
-
-		<section>
-			<div class="container">
-				<div class="about-snippet">
-					<div class="about-snippet__badge">
-						<span class="badge-initials">JP</span>
-						<span class="badge-years">23+</span>
-						<span class="badge-label">Years Experience</span>
-					</div>
-					<div class="about-snippet__content">
-						<p class="section__eyebrow">About</p>
-						<h2 class="section__title">Hi, I'm Josh.</h2>
-						<p>I've spent 23 years helping real people feel less stressed around technology.</p>
-						<p>I translate tech into plain English and teach at the pace humans learn. No jargon, no judgment — just patient guidance that actually sticks.</p>
-						<div class="about-tags">
-							<span class="about-tag">💻 Mac & PC Expert</span>
-							<span class="about-tag">🤖 AI Workflow Audits</span>
-							<span class="about-tag">👤 Senior-Friendly</span>
-						</div>
-						<a href="/about" class="btn btn--ghost">Read My Full Story →</a>
+					<div class="arm">
+						<h3 class="arm__title">AI for small business <span class="arm__tag">New in 2026</span></h3>
+						<p>Teaching small business owners how to use AI to handle the busywork: inbox triage, scheduling, drafting documents, customer follow-up. Same patient teaching I've used to help grandparents with iPhones for twenty years.</p>
+						<a href="/ai" class="arm__more">&rarr; More about AI for small business</a>
 					</div>
 				</div>
 			</div>
 		</section>
 
 		<section class="section--alt">
+			<div class="container container--wide">
+				<p class="section__eyebrow">23 Years of This</p>
+				<h2 class="section__title">A few stories.</h2>
+				<div class="story-cards">
+					<div class="story-card">
+						<span class="story-card__year">2007</span>
+						<h3 class="story-card__title">"The iPhone is here. Now what?"</h3>
+						<p>When iPhones first showed up, half my work for two years was setting them up, syncing them, and recovering the photos when something went sideways. I learned that big technology transitions aren't really about the technology. They're about getting people from "this is impossible" to "okay, I can do this." I'm watching the same thing happen now with AI.</p>
+					</div>
+					<div class="story-card">
+						<span class="story-card__year">2018</span>
+						<h3 class="story-card__title">"The credit card letter."</h3>
+						<p>A client got hacked. The credit card company wanted proof, in writing, that the fraudulent charges weren't hers. I wrote the letter. The charges got reversed. I've written that letter many times since, and I've stopped being surprised when people thank me for handling things that aren't really about computers.</p>
+					</div>
+					<div class="story-card">
+						<span class="story-card__year">2026</span>
+						<h3 class="story-card__title">"From repairing computers to teaching AI."</h3>
+						<p>I finished Anthropic's AI Generalist fellowship in November. Six months, real coursework, real projects. I came out convinced AI is the next iPhone moment for small business, and the people who need it most are the same ones I've been helping for 23 years.</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section>
 			<div class="container">
+				<p class="section__eyebrow">How I Work</p>
+				<h2 class="section__title">Why people keep my number.</h2>
+				<div class="principles">
+					<div class="principle">
+						<h3 class="principle__name">Patient.</h3>
+						<p>I'll explain it twice. Three times if you need it. The frustration is mine to handle, not yours.</p>
+					</div>
+					<div class="principle">
+						<h3 class="principle__name">Plain English.</h3>
+						<p>No jargon. If a word would make you reach for the dictionary, I'll find another one.</p>
+					</div>
+					<div class="principle">
+						<h3 class="principle__name">Honest.</h3>
+						<p>If you don't need the expensive fix, I'll tell you.</p>
+					</div>
+					<div class="principle">
+						<h3 class="principle__name">Local.</h3>
+						<p>I come to your house in Idyllwild and Hemet. I drive to San Diego when it matters.</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="section--alt">
+			<div class="container container--wide reviews-slim">
 				<div style="text-align:center;margin-bottom:var(--space-lg);">
 					<p class="section__eyebrow">
 						<a href="https://g.page/r/CYkr2-fy_M9qEAI/review" target="_blank" rel="noopener" class="google-rating">
 							5.0 <span class="stars">★★★★★</span> on Google
 						</a>
 					</p>
-					<h2 class="section__title">What Clients Say</h2>
+					<h2 class="section__title">What clients say</h2>
 				</div>
 				<div class="reviews-grid">
 					<blockquote class="review-card">
@@ -157,35 +204,19 @@ const desc = site === "geekpc"
 						<footer class="review-card__author"><strong>Marci Puetz</strong><span class="review-card__stars">★★★★★</span></footer>
 					</blockquote>
 				</div>
-				<p class="text-center mt-lg">
-					<a href="https://g.page/r/CYkr2-fy_M9qEAI/review" class="btn btn--secondary" target="_blank" rel="noopener">Read All Reviews on Google →</a>
-				</p>
 			</div>
 		</section>
 
-		<section>
+		<section class="home-contact">
 			<div class="container">
-				<h2 class="section__title section__title--centered">Support that fits real life</h2>
-				<div class="benefits-grid">
-					<div class="benefit"><div class="benefit__icon">♡</div><h3 class="benefit__title">Patient & Clear</h3><p class="benefit__desc">I never rush. Every question is valid, and I'll explain things as many times as needed until it clicks.</p></div>
-					<div class="benefit"><div class="benefit__icon">💬</div><h3 class="benefit__title">No Tech Jargon</h3><p class="benefit__desc">Plain English only. I translate complicated tech speak into words that actually make sense.</p></div>
-					<div class="benefit"><div class="benefit__icon">🕐</div><h3 class="benefit__title">Your Schedule</h3><p class="benefit__desc">Flexible hours. I come to you — home, office, or wherever you need help.</p></div>
-					<div class="benefit"><div class="benefit__icon">🛡️</div><h3 class="benefit__title">Trustworthy</h3><p class="benefit__desc">Your privacy and security come first. I treat your devices and data with the respect they deserve.</p></div>
+				<h2 class="section__title">Easiest way: just call.</h2>
+				<p class="home-contact__sub">A real conversation beats a contact form every time.</p>
+				<div class="dawn-hero__ctas" style="justify-content:center;">
+					<a href="tel:+19514685674" class="btn btn--primary btn--large">(951) 468-5674</a>
+					<a href="mailto:josh@mygeekmac.com" class="btn btn--secondary btn--large">josh@mygeekmac.com</a>
+					<a href="/contact" class="btn btn--secondary btn--large">Book a time</a>
 				</div>
-			</div>
-		</section>
-
-		<section class="cta-section">
-			<div class="container">
-				<div class="cta-content">
-					<h2 class="cta-title">Let's Talk</h2>
-					<p class="cta-desc">Call, email, or schedule a free consultation.</p>
-					<div class="cta-contact">
-						<a href="tel:+19514685674" class="cta-phone">(951) 468-5674</a>
-						<a href="mailto:josh@mygeekmac.com" class="cta-email">josh@mygeekmac.com</a>
-					</div>
-					<a href="/contact" class="btn btn--primary btn--large">Schedule a Consultation</a>
-				</div>
+				<p class="home-contact__area">Idyllwild, CA &middot; serving the mountain and the valley</p>
 			</div>
 		</section>
 	) : (

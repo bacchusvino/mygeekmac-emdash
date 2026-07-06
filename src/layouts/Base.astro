@@ -99,7 +99,7 @@ const navItems = site === "geekpc"
 		<div class="container">
 			<a href="/" class="site-brand">
 				{site === "geekmac"
-					? <Fragment>my<span>geek</span>mac</Fragment>
+					? <Fragment>my<span>geek</span>mac <em class="site-brand__since">since 2002</em></Fragment>
 					: <Fragment>my<span>geek</span>pc</Fragment>}
 			</a>
 			<a href="tel:+19514685674" class="header-phone" aria-label="Call us">(951) 468-5674</a>
@@ -141,6 +141,7 @@ const navItems = site === "geekpc"
 				<div class="footer-contact">
 					<a href="mailto:josh@mygeekmac.com">josh@mygeekmac.com</a>
 					<a href="tel:+19514685674">(951) 468-5674</a>
+					{site === "geekmac" && <a href="https://www.linkedin.com/in/joscha-pirtle-9446a19/" target="_blank" rel="noopener">LinkedIn</a>}
 					<span>Idyllwild, CA</span>
 				</div>
 			</div>
