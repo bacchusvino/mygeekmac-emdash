@@ -5,12 +5,28 @@
 
 import type { ContentBylineCredit, PortableTextBlock } from "emdash";
 
+export interface MembershipTier {
+  id: string;
+  slug: string | null;
+  status: string;
+  name: string;
+  price: string;
+  description?: string;
+  features?: unknown;
+  cta_text?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  bylines?: ContentBylineCredit[];
+}
+
 export interface Page {
   id: string;
   slug: string | null;
   status: string;
   title: string;
   content?: PortableTextBlock[];
+  site?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -22,9 +38,59 @@ export interface Post {
   slug: string | null;
   status: string;
   title: string;
-  featured_image?: { id: string; src?: string; alt?: string; width?: number; height?: number };
-  content?: PortableTextBlock[];
   excerpt?: string;
+  content?: PortableTextBlock[];
+  featured_image?: { id: string; src?: string; alt?: string; width?: number; height?: number };
+  published_date?: string;
+  category?: string;
+  site?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  bylines?: ContentBylineCredit[];
+}
+
+export interface ServiceArea {
+  id: string;
+  slug: string | null;
+  status: string;
+  name: string;
+  description?: string;
+  area_type?: string;
+  site?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  bylines?: ContentBylineCredit[];
+}
+
+export interface Service {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  description?: string;
+  icon?: string;
+  price_range?: string;
+  cta_text?: string;
+  category?: string;
+  site?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  bylines?: ContentBylineCredit[];
+}
+
+export interface Testimonial {
+  id: string;
+  slug: string | null;
+  status: string;
+  quote: string;
+  author_name: string;
+  author_location?: string;
+  rating?: number;
+  featured?: boolean;
+  site?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -33,7 +99,11 @@ export interface Post {
 
 declare module "emdash" {
   interface EmDashCollections {
+    membership_tiers: MembershipTier;
     pages: Page;
     posts: Post;
+    service_areas: ServiceArea;
+    services: Service;
+    testimonials: Testimonial;
   }
 }

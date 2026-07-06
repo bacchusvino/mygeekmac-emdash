@@ -76,12 +76,12 @@ const desc = site === "geekpc"
 							s.style.setProperty('--dy', (Math.random() * 6 - 3).toFixed(1) + 'px');
 							o.appendChild(s);
 						}
-						setTimeout(function () { o.classList.add('is-leaving'); }, 2200);
+						setTimeout(function () { o.classList.add('is-leaving'); }, 3600);
 						setTimeout(function () {
 							o.remove();
 							document.documentElement.classList.remove('intro-play');
 							document.documentElement.classList.add('intro-done');
-						}, 3100);
+						}, 5000);
 					});
 				} catch (e) { /* never block the page over an animation */ }
 			})();
@@ -110,24 +110,31 @@ const desc = site === "geekpc"
 		<section>
 			<div class="container">
 				<p class="section__eyebrow">What I Do</p>
-				<h2 class="section__title">Three kinds of work. One person doing all of it.</h2>
-				<div class="arms">
+			<h2 class="section__title">Two kinds of help. One person doing both.</h2>
+			<div class="doors">
+				<div class="door">
+					<p class="door__eyebrow">Computer help</p>
 					<div class="arm">
-						<h3 class="arm__title">Home tech help</h3>
+						<h3 class="arm__title">Home tech</h3>
 						<p>What I've done since 2002. iPhones, Wi-Fi, smart cameras, printers, email, the cloud, the kid's laptop, the new computer that needs setting up. I come to your house in Idyllwild and Hemet, and I don't leave until it works.</p>
 						<a href="/services" class="arm__more">&rarr; More about home tech help</a>
 					</div>
 					<div class="arm">
 						<h3 class="arm__title">Small business tech</h3>
-						<p>Networks, backups, and hardware for the shops and offices on the hill and in the valley. Plus the unglamorous human work, like writing the letter to the credit card company after a customer gets hacked. I've done that more times than I'd like.</p>
+						<p>Networks, backups, and hardware for the shops and offices on the hill and in the valley. Plus the unglamorous human work, like writing the letter to the credit card company after a customer gets hacked.</p>
 						<a href="/services" class="arm__more">&rarr; More about small business tech</a>
 					</div>
+				</div>
+				<div class="door door--ai">
+					<p class="door__eyebrow">AI help</p>
 					<div class="arm">
 						<h3 class="arm__title">AI for small business <span class="arm__tag">New in 2026</span></h3>
 						<p>Teaching small business owners how to use AI to handle the busywork: inbox triage, scheduling, drafting documents, customer follow-up. Same patient teaching I've used to help grandparents with iPhones for twenty years.</p>
+						<p>It's the next iPhone moment, and the people who need it most are the ones I've been helping for 23 years.</p>
 						<a href="/ai" class="arm__more">&rarr; More about AI for small business</a>
 					</div>
 				</div>
+			</div>
 			</div>
 		</section>
 
