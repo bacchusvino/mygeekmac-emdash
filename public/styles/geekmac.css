@@ -729,3 +729,7 @@ html.intro-done { overflow: auto; }
 .hero-call { font-size: var(--text-base); color: var(--warm-gray); }
 .hero-call a { font-weight: 600; color: var(--accent-dark); }
 @media (max-width: 640px) { .hero-choice { grid-template-columns: 1fr; } }
+
+
+/* Brand mascot mark */
+.site-brand__mark { width: 34px; height: 30px; object-fit: cover; border-radius: 8px; align-self: center; }
