@@ -74,13 +74,22 @@ const navItems = site === "geekpc"
 	<link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
 	<EmDashHead page={pageCtx} />
 
-	{/* GA4 */}
-	<script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}></script>
+	{/* GA4 — loads only after the visitor accepts analytics in the cookie
+	    banner (choice remembered in localStorage as mgm-consent). */}
 	<script is:inline define:vars={{ ga4Id }}>
 		window.dataLayer = window.dataLayer || [];
 		function gtag(){dataLayer.push(arguments);}
-		gtag('js', new Date());
-		gtag('config', ga4Id);
+		window.mgmLoadAnalytics = function () {
+			if (window.__mgmGaLoaded) return;
+			window.__mgmGaLoaded = true;
+			var s = document.createElement("script");
+			s.async = true;
+			s.src = "https://www.googletagmanager.com/gtag/js?id=" + ga4Id;
+			document.head.appendChild(s);
+			gtag("js", new Date());
+			gtag("config", ga4Id);
+		};
+		if (localStorage.getItem("mgm-consent") === "yes") window.mgmLoadAnalytics();
 	</script>
 
 	{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
@@ -145,11 +154,34 @@ const navItems = site === "geekpc"
 				</div>
 			</div>
 			<div class="footer-bottom">
-				<p>&copy; {new Date().getFullYear()} Josh Pirtle. All rights reserved.</p>
+				<p>&copy; {new Date().getFullYear()} Josh Pirtle. All rights reserved. <a href="/privacy" style="color:inherit;">Privacy</a></p>
 			</div>
 		</div>
 	</footer>
 
+	<div id="cookie-banner" hidden style="position:fixed;bottom:0;left:0;right:0;z-index:1000;background:#1d1d1f;color:#f5f5f7;padding:0.9rem 1rem;display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;justify-content:center;font-size:0.9rem;box-shadow:0 -2px 12px rgba(0,0,0,0.25);">
+		<span>I use one analytics cookie to see which pages actually help people. No ads, no selling your data. <a href="/privacy" style="color:#9bd1ff;">The whole policy in plain English</a>.</span>
+		<span style="display:flex;gap:0.5rem;">
+			<button id="cookie-yes" style="background:#2f81f7;color:#fff;border:0;border-radius:6px;padding:0.45rem 0.9rem;cursor:pointer;font-size:0.9rem;">Fine by me</button>
+			<button id="cookie-no" style="background:transparent;color:#f5f5f7;border:1px solid #6e6e73;border-radius:6px;padding:0.45rem 0.9rem;cursor:pointer;font-size:0.9rem;">No thanks</button>
+		</span>
+	</div>
+	<script is:inline>
+		(function () {
+			var b = document.getElementById("cookie-banner");
+			if (!b || localStorage.getItem("mgm-consent")) return;
+			b.hidden = false;
+			document.getElementById("cookie-yes").addEventListener("click", function () {
+				localStorage.setItem("mgm-consent", "yes");
+				b.hidden = true;
+				if (window.mgmLoadAnalytics) window.mgmLoadAnalytics();
+			});
+			document.getElementById("cookie-no").addEventListener("click", function () {
+				localStorage.setItem("mgm-consent", "no");
+				b.hidden = true;
+			});
+		})();
+	</script>
 	<script is:inline>
 		// Mobile nav
 		var t = document.querySelector('.nav-toggle'), n = document.querySelector('.site-nav');
