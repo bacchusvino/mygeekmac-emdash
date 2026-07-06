@@ -55,8 +55,8 @@ const desc = site === "geekpc"
 					var seen = sessionStorage.getItem('mgmDawn');
 					var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 					if (seen || reduce) return;
-					document.documentElement.classList.add('intro-play');
 					sessionStorage.setItem('mgmDawn', '1');
+					document.documentElement.classList.add('intro-play');
 					window.addEventListener('DOMContentLoaded', function () {
 						var o = document.getElementById('introReveal');
 						if (!o) { document.documentElement.classList.remove('intro-play'); return; }
@@ -83,7 +83,9 @@ const desc = site === "geekpc"
 							document.documentElement.classList.add('intro-done');
 						}, 5000);
 					});
-				} catch (e) { /* never block the page over an animation */ }
+				} catch (e) {
+					document.documentElement.classList.remove('intro-play');
+				}
 			})();
 		</script>
 		<div class="intro-reveal" id="introReveal" aria-hidden="true">
@@ -138,7 +140,7 @@ const desc = site === "geekpc"
 					<p class="door__eyebrow">AI help</p>
 					<div class="arm">
 						<h3 class="arm__title">AI for everyone <span class="arm__tag">New in 2026</span></h3>
-						<p>Teaching small business owners and everyday people how to use AI: inbox triage, scheduling, drafting documents, customer follow-up, or just getting comfortable asking it questions. Same patient teaching I've used to help grandparents with iPhones for twenty years.</p>
+						<p>Teaching small business owners and everyday people how to use AI: sorting email, scheduling, writing documents, following up with customers, or just getting comfortable asking it questions. Same patient teaching I've used to help grandparents with iPhones for twenty years.</p>
 						<p>It's the next iPhone moment, and the people who need it most are the ones I've been helping for 23 years.</p>
 						<a href="/ai" class="arm__more">&rarr; More about AI for everyone</a>
 					</div>
@@ -165,7 +167,7 @@ const desc = site === "geekpc"
 					<div class="story-card">
 						<span class="story-card__year">2026</span>
 						<h3 class="story-card__title">"From repairing computers to teaching AI."</h3>
-						<p>I finished Anthropic's AI Generalist fellowship in November. Six months, real coursework, real projects. I came out convinced AI is the next iPhone moment for small business, and the people who need it most are the same ones I've been helping for 23 years.</p>
+						<p>I finished Anthropic's AI Generalist fellowship in November 2025. Six months, real coursework, real projects. I came out convinced AI is the next iPhone moment for small business, and the people who need it most are the same ones I've been helping for 23 years.</p>
 					</div>
 				</div>
 			</div>
