@@ -2,6 +2,27 @@ import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
 
 export const POST: APIRoute = async ({ request }) => {
+	const requestUrl = new URL(request.url);
+	const origin = request.headers.get("Origin");
+	const contentType = request.headers.get("Content-Type") || "";
+	const contentLength = Number(request.headers.get("Content-Length") || "0");
+
+	if (origin) {
+		try {
+			if (new URL(origin).host !== requestUrl.host) {
+				return new Response("Cross-site submissions are not accepted.", { status: 403 });
+			}
+		} catch {
+			return new Response("Invalid request origin.", { status: 400 });
+		}
+	}
+	if (!contentType.startsWith("multipart/form-data") && !contentType.startsWith("application/x-www-form-urlencoded")) {
+		return new Response("Unsupported form submission.", { status: 415 });
+	}
+	if (!Number.isFinite(contentLength) || contentLength > 16_384) {
+		return new Response("Form submission is too large.", { status: 413 });
+	}
+
 	const data = await request.formData();
 	const name = data.get("name")?.toString().trim() || "";
 	const phone = data.get("phone")?.toString().trim() || "";
@@ -9,7 +30,7 @@ export const POST: APIRoute = async ({ request }) => {
 	const interest = data.get("interest")?.toString().trim() || "";
 	const message = data.get("message")?.toString().trim() || "";
 	const honeypot = data.get("bot-field")?.toString() || "";
-	const site = data.get("site")?.toString() || "geekmac";
+	const site = requestUrl.hostname === "mygeekpc.com" ? "geekpc" : "geekmac";
 
 	const thankYou = new URL("/thank-you", request.url).toString();
 	const brand = site === "geekpc" ? "MyGeekPC" : "MyGeekMac";
@@ -19,8 +40,13 @@ export const POST: APIRoute = async ({ request }) => {
 		return new Response(null, { status: 303, headers: { Location: thankYou } });
 	}
 
-	// Basic validation
-	if (!name || !phone) {
+	// Keep public input bounded before it reaches D1, email, logs, or the AI desk.
+	if (
+		!name || !phone ||
+		name.length > 100 || phone.length > 40 || email.length > 254 ||
+		interest.length > 100 || message.length > 4_000 ||
+		(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+	) {
 		return new Response("Name and phone are required.", { status: 400 });
 	}
 
